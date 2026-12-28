@@ -4,7 +4,7 @@ Odin bindings for [Dear ImGui](https://github.com/ocornut/imgui) (docking branch
 [dear_bindings](https://github.com/dearimgui/dear_bindings), with the GLFW, SDL 3, SDL_Renderer and WebGPU backends
 written in Odin. Supported: Linux x86_64, macOS arm64 and Windows x86_64.
 
-Currently Dear ImGui 1.93.0 (docking), dear_bindings 0.26 (`upstream/version.env`).
+Currently Dear ImGui 1.93.1 (docking), dear_bindings 0.29 (`upstream/version.env`).
 
 The bindings are generated from dear_bindings' `dcimgui.json` by an Odin program, and checked against
 the C headers by an ABI check. The library, Dear ImGui and its C API, builds in seconds with a C++
@@ -217,8 +217,8 @@ The backends are ports of Dear ImGui's `imgui_impl_glfw.cpp`, `imgui_impl_sdl3.c
 ## Updating Dear ImGui
 
 ```sh
-tools/update_imgui.sh DearBindings_v0.26_ImGui_v1.93.0-docking
-tools/update_imgui.ps1 DearBindings_v0.26_ImGui_v1.93.0-docking     # Windows
+tools/update_imgui.sh DearBindings_v0.29_ImGui_v1.93.1-docking
+tools/update_imgui.ps1 DearBindings_v0.29_ImGui_v1.93.1-docking     # Windows
 ```
 
 downloads the dear_bindings release (checked against GitHub's SHA-256 digests), clones Dear ImGui at the

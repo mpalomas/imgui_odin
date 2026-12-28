@@ -122,6 +122,18 @@ expect_error :: proc(t: ^testing.T, json: string, want: string, loc := #caller_l
 }
 
 @(test)
+test_function_like_macros_are_skipped :: proc(t: ^testing.T) {
+	defines := list(
+		`{"name": "IM_COL32_A_SHIFT", "content": "24"}`,
+		`{"name": "IM_COL32(R,G,B,A)", "content": "((ImU32)(A)<<IM_COL32_A_SHIFT) | ((ImU32)(R)<<IM_COL32_R_SHIFT)"}`,
+		`{"name": "IM_COL32_WHITE", "content": "IM_COL32(255,255,255,255)"}`,
+	)
+	expect_output(t, doc(defines = defines), "COL32_A_SHIFT :: 24")
+	expect_missing(t, doc(defines = defines), "COL32(")
+	expect_missing(t, doc(defines = defines), "COL32_WHITE")
+}
+
+@(test)
 test_names :: proc(t: ^testing.T) {
 	expect_output(t, doc(
 		functions = list(

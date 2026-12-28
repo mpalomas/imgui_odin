@@ -14,6 +14,9 @@ PROP_BACKEND_DATA :: "IMGUI_BACKEND_DATA"
 @(private)
 install_wndproc :: proc(bd: ^Data, window: glfw.WindowHandle) {
 	hwnd := glfw.GetWin32Window(window)
+	if hwnd == nil { // As on GLFW's null platform.
+		return
+	}
 	win32.SetPropW(hwnd, win32.L(PROP_BACKEND_DATA), win32.HANDLE(bd))
 	bd.prev_wndproc = rawptr(uintptr(win32.GetWindowLongPtrW(hwnd, win32.GWLP_WNDPROC)))
 	assert(bd.prev_wndproc != nil)
@@ -23,6 +26,9 @@ install_wndproc :: proc(bd: ^Data, window: glfw.WindowHandle) {
 @(private)
 uninstall_wndproc :: proc(bd: ^Data) {
 	hwnd := glfw.GetWin32Window(bd.window)
+	if hwnd == nil {
+		return
+	}
 	win32.RemovePropW(hwnd, win32.L(PROP_BACKEND_DATA))
 	win32.SetWindowLongPtrW(hwnd, win32.GWLP_WNDPROC, win32.LONG_PTR(uintptr(bd.prev_wndproc)))
 	bd.prev_wndproc = nil

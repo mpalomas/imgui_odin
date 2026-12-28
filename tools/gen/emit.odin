@@ -50,8 +50,12 @@ ARRAY_STRUCTS :: [?][2]string{
 	{"ImVec4", "[4]f32"},
 }
 
-// Defines that are not values.
+// Defines that are not values, and the IM_COL32 colors, which imgui.odin has by hand (dear_bindings has them since 0.29).
+// Function-like macros, `IM_COL32(R,G,B,A)`, are skipped too.
 SKIPPED_DEFINES :: [?]string{
+	"IM_COL32_WHITE",
+	"IM_COL32_BLACK",
+	"IM_COL32_BLACK_TRANS",
 	"IMGUI_API",
 	"IMGUI_IMPL_API",
 	"IM_MSVC_RUNTIME_CHECKS_OFF",
@@ -613,6 +617,9 @@ emit_defines :: proc(e: ^Emitter) {
 			if d.name == skipped {
 				continue outer
 			}
+		}
+		if strings.contains(d.name, "(") {
+			continue
 		}
 		name := define_name(d.name)
 		value := strings.trim_space(d.content)
