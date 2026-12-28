@@ -897,6 +897,8 @@ int main(void) {
 	printf("offsetof ImGuiStyle.DockingNodeHasCloseButton %zu\n", offsetof(ImGuiStyle, DockingNodeHasCloseButton));
 	printf("offsetof ImGuiStyle.DockingSeparatorSize %zu\n", offsetof(ImGuiStyle, DockingSeparatorSize));
 	printf("offsetof ImGuiStyle.MouseCursorScale %zu\n", offsetof(ImGuiStyle, MouseCursorScale));
+	printf("offsetof ImGuiStyle.SymbolArrowSizeFactor %zu\n", offsetof(ImGuiStyle, SymbolArrowSizeFactor));
+	printf("offsetof ImGuiStyle.SymbolArrowThicknessFactor %zu\n", offsetof(ImGuiStyle, SymbolArrowThicknessFactor));
 	printf("offsetof ImGuiStyle.AntiAliasedLines %zu\n", offsetof(ImGuiStyle, AntiAliasedLines));
 	printf("offsetof ImGuiStyle.AntiAliasedLineEnds %zu\n", offsetof(ImGuiStyle, AntiAliasedLineEnds));
 	printf("offsetof ImGuiStyle.AntiAliasedFill %zu\n", offsetof(ImGuiStyle, AntiAliasedFill));
