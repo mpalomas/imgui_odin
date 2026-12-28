@@ -901,6 +901,8 @@ main :: proc() {
 	fmt.printfln("offsetof ImGuiStyle.DockingNodeHasCloseButton %d", offset_of(im.Style, DockingNodeHasCloseButton))
 	fmt.printfln("offsetof ImGuiStyle.DockingSeparatorSize %d", offset_of(im.Style, DockingSeparatorSize))
 	fmt.printfln("offsetof ImGuiStyle.MouseCursorScale %d", offset_of(im.Style, MouseCursorScale))
+	fmt.printfln("offsetof ImGuiStyle.SymbolArrowSizeFactor %d", offset_of(im.Style, SymbolArrowSizeFactor))
+	fmt.printfln("offsetof ImGuiStyle.SymbolArrowThicknessFactor %d", offset_of(im.Style, SymbolArrowThicknessFactor))
 	fmt.printfln("offsetof ImGuiStyle.AntiAliasedLines %d", offset_of(im.Style, AntiAliasedLines))
 	fmt.printfln("offsetof ImGuiStyle.AntiAliasedLineEnds %d", offset_of(im.Style, AntiAliasedLineEnds))
 	fmt.printfln("offsetof ImGuiStyle.AntiAliasedFill %d", offset_of(im.Style, AntiAliasedFill))

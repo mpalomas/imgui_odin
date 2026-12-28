@@ -21,12 +21,12 @@ namespace cimgui
 // Dear Bindings version retrieval functionality
 CIMGUI_API const char* cimgui::DearBindings_GetVersion()
 {
-    return "0.28";
+    return "0.29";
 }
 
 CIMGUI_API int cimgui::DearBindings_GetVersionNumber()
 {
-    return 28;
+    return 29;
 }
 
 // Manual helpers
@@ -1520,9 +1520,9 @@ CIMGUI_API void  cimgui::ImGui_SetNextItemStorageID(ImGuiID storage_id)
     ::ImGui::SetNextItemStorageID(storage_id);
 }
 
-CIMGUI_API bool  cimgui::ImGui_TreeNodeGetOpen(ImGuiID storage_id)
+CIMGUI_API bool  cimgui::ImGui_TreeNodeGetOpen(ImGuiID storage_id, ImGuiTreeNodeFlags flags)
 {
-    return ::ImGui::TreeNodeGetOpen(storage_id);
+    return ::ImGui::TreeNodeGetOpen(storage_id, flags);
 }
 
 CIMGUI_API bool cimgui::ImGui_Selectable(const char* label, bool selected, ImGuiSelectableFlags flags, cimgui::ImVec2 size)
@@ -2067,6 +2067,11 @@ CIMGUI_API bool           cimgui::ImGui_IsItemActive(void)
 CIMGUI_API bool           cimgui::ImGui_IsItemFocused(void)
 {
     return ::ImGui::IsItemFocused();
+}
+
+CIMGUI_API bool           cimgui::ImGui_IsItemDisabled(void)
+{
+    return ::ImGui::IsItemDisabled();
 }
 
 CIMGUI_API bool           cimgui::ImGui_IsItemClicked(ImGuiMouseButton mouse_button)
@@ -3778,26 +3783,6 @@ CIMGUI_API void   cimgui::ImGui_SetWindowFontScale(float scale)
 CIMGUI_API void   cimgui::ImGui_ImageImVec4(cimgui::ImTextureRef tex_ref, cimgui::ImVec2 image_size, cimgui::ImVec2 uv0, cimgui::ImVec2 uv1, cimgui::ImVec4 tint_col, cimgui::ImVec4 border_col)
 {
     ::ImGui::Image(ConvertToCPP_ImTextureRef(tex_ref), ConvertToCPP_ImVec2(image_size), ConvertToCPP_ImVec2(uv0), ConvertToCPP_ImVec2(uv1), ConvertToCPP_ImVec4(tint_col), ConvertToCPP_ImVec4(border_col));
-}
-
-CIMGUI_API void   cimgui::ImGui_PushButtonRepeat(bool repeat)
-{
-    ::ImGui::PushButtonRepeat(repeat);
-}
-
-CIMGUI_API void   cimgui::ImGui_PopButtonRepeat(void)
-{
-    ::ImGui::PopButtonRepeat();
-}
-
-CIMGUI_API void   cimgui::ImGui_PushTabStop(bool tab_stop)
-{
-    ::ImGui::PushTabStop(tab_stop);
-}
-
-CIMGUI_API void   cimgui::ImGui_PopTabStop(void)
-{
-    ::ImGui::PopTabStop();
 }
 
 CIMGUI_API cimgui::ImVec2 cimgui::ImGui_GetContentRegionMax(void)
